@@ -345,7 +345,8 @@ function hud(s) {
   label('♥'.repeat(s.hull)+'♡'.repeat(4-s.hull),370,56,34,'#ff7171')
   label(String(s.score).padStart(6,'0'),559,57,37,gold)
   meter(752,'COMBO ×'+Math.max(1,s.combo),s.combo,5,gold)
-  meter(964,'CROWD',s.cheer,100,'#48efcf')
+  const mood = window.SkyshowCrowd?.moodFor?.(s.cheer) ?? 'CROWD'
+  meter(964,mood,s.cheer,100,'#48efcf')
   label(s.cool ? s.cool.toFixed(1) : 'R ↻',1103,56,24,cream)
   ctx.restore()
 }
