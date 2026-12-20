@@ -1,160 +1,208 @@
-// Bella's radio and the grandstand share a cue sheet.
 window.SkyshowVoices = (() => {
-  const acts = [
-    {
-      name: 'Matinee',
-      intro: 'Aim for the stars!',
-      crowd: 'Encore, Bella!'
-    },
-    {
-      name: 'Golden Hour',
-      intro: 'Race the sunset!',
-      crowd: 'One more act!'
-    },
-    {
-      name: 'Fireworks Finale',
-      intro: 'Light the sky!',
-      crowd: 'Standing ovation!'
-    }
-  ]
+  const bella = {
+    opening: [
+      "Eyes up, folks! That's my runway!",
+      "Bella here. Who ordered the loop?",
+      "Hold your hats. I collect loose ones.",
+      "First one through gets the big top!",
+      "One propeller, two wings, no stage fright.",
+      "Maestro, a little louder than the engine!",
+      "Let's put a curl in that skyline.",
+      "Front row, save me some popcorn!",
+    ],
 
-  const lines = {
     ring: [
-      'Bullseye!',
-      'Right through!',
-      'Gold suits me!',
-      'Threaded it!',
-      'Star struck!',
-      'One for the front row!',
-      'Look at that shine!',
-      'A perfect fit!'
+      "Right through the buttonhole!",
+      "Threaded it!",
+      "That's one for the scrapbook.",
+      "Didn't even brush the paint!",
+      "Hear that little ding?",
+      "Just my size!",
+      "A perfect fit for Bella!",
+      "Send up another!",
     ],
+
     combo: [
-      'On a streak!',
-      'Keep ’em coming!',
-      'Top of the bill!',
-      'Follow that gold!',
-      'Just like rehearsal!',
-      'Watch this, Ma!',
-      'Hear them roar!',
-      'We’re flying now!'
+      "I'm stringing them like pearls!",
+      "Keep that drumroll going!",
+      "Can you count that fast?",
+      "One more for the necklace!",
+      "Now we've got a rhythm!",
+      "Save some ink for the scorecard!",
+      "All in a row!",
+      "Don't blink, there's more!",
     ],
-    miss: [
-      'Next one’s mine!',
-      'A little wide!',
-      'Back on course!',
-      'Who moved that?',
-      'Eyes ahead!',
-      'Plenty more stars!',
-      'Shake it off!',
-      'Steady, Bella!'
-    ],
-    hit: [
-      'Oof! My wings!',
-      'Hold on tight!',
-      'Lost a rivet!',
-      'That’ll buff out!',
-      'Mind the paint!',
-      'I felt that!',
-      'Easy there!',
-      'Still flying!'
-    ],
-    last: [
-      'One heart left!',
-      'Careful now!',
-      'Nurse her home!',
-      'Hold together!',
-      'Easy on the wings!',
-      'Last chance!',
-      'No more bumps!',
-      'Keep her steady!'
-    ],
+
     roll: [
-      'Wheeee!',
-      'Upside down!',
-      'Ta-da!',
-      'Look, no hands!',
-      'Round we go!',
-      'Did you see that?',
-      'What a spin!',
-      'Hello, down there!'
+      "Which way was up again?",
+      "A little twist for the balcony!",
+      "There's the ground. There's the sky!",
+      "That's how I stir my tea!",
+      "Look, no loose change!",
+      "Give that horizon a spin!",
+      "Still got my goggles!",
+      "A corkscrew with wings!",
     ],
-    boost: [
-      'Full throttle!',
-      'Eat my smoke!',
-      'Here comes the wind!',
-      'Faster, faster!',
-      'Hang on!',
-      'Zoom!',
-      'Mind my scarf!',
-      'Make way!'
+
+    hit: [
+      "Oof! That'll buff out.",
+      "Who put that there?",
+      "My poor paint job!",
+      "Easy, little engine.",
+      "I meant to do half of that.",
+      "Shake it off, Bella.",
+      "Just a hiccup!",
+      "Somebody catch that rivet!",
     ],
-    snack: [
-      'Fresh popcorn!',
-      'Extra butter!',
-      'Save some for later!',
-      'Sweet and salty!',
-      'Snack break!',
-      'Hot and fresh!',
-      'Pop goes the corn!',
-      'For the crew!'
+
+    behind: [
+      "Time to reel them in.",
+      "I've got a shortcut through the clouds.",
+      "Leave a little sky for me!",
+      "Here comes the chase!",
+      "The last lap's my specialty.",
+      "I can see their tail stripes!",
+      "Let's close that gap.",
+      "Plenty of show left!",
     ],
-    flag: [
-      'Got the flag!',
-      'Wave it high!',
-      'A souvenir!',
-      'Red for luck!',
-      'Flying colors!',
-      'Another pennant!',
-      'For my hangar!',
-      'Catch of the day!'
+
+    lead: [
+      "Clear sky ahead!",
+      "I get to pick the parade route!",
+      "Best view in the house!",
+      "Follow the red scarf!",
+      "Let's keep this spot.",
+      "Wave if you can see me!",
+      "First in line for lemonade!",
+      "I'll set the tempo!",
     ],
-    cheer: [
-      'Bravo!',
-      'Bella! Bella!',
-      'What a show!',
-      'Get her a medal!',
-      'Hip hip hooray!',
-      'Again! Again!',
-      'She’s a star!',
-      'Three cheers!'
+
+    act1: [
+      "Let's wake up the midway!",
+      "Start me off with a snare drum!",
+      "Watch for the first hoop!",
+      "Up past the candy stalls we go!",
+      "The big top looks tiny from here!",
+      "I can hear the calliope!",
+      "Ready for a flying start?",
+      "Follow me over the tents!",
     ],
-    defeat: [
-      'One more try?',
-      'Back to the hangar!',
-      'Pass the wrench!',
-      'Time for repairs!',
-      'See you next show!',
-      'Let’s try that again!',
-      'A bumpy landing!',
-      'Curtain down!'
+
+    act2: [
+      "Double the tempo, maestro!",
+      "Let's give the high wire crew a scare!",
+      "Make room for a little fancy flying!",
+      "Time to sew those rings together!",
+      "Here comes the tricky bit!",
+      "Buckle up for the second act!",
+      "Even the clowns are watching!",
+      "Let's take it up a notch!",
     ],
+
+    act3: [
+      "Light the rockets!",
+      "One last dance above the tents!",
+      "Let's make the rafters shake!",
+      "This one's for the back row!",
+      "Cue the brass section!",
+      "Save your loudest cheer for the finish!",
+      "Last chance to steal the show!",
+      "Time for my grand finale!",
+    ],
+
     victory: [
-      'Take a bow!',
-      'What a crowd!',
-      'We did it!',
-      'See you next season!',
-      'Thanks for flying!',
-      'That’s a wrap!',
-      'Best show ever!',
-      'We made it!'
-    ]
+      "Take a bow, little plane!",
+      "We did it! Hear them roar!",
+      "That ribbon's going on my prop!",
+      "Send up the confetti!",
+      "I'd like to thank my mechanic!",
+      "That's a wrap, folks!",
+      "I owe you a victory lap!",
+      "Best show of the season!",
+    ],
+
+    defeat: [
+      "Give me a minute and a wrench.",
+      "Can we call that rehearsal?",
+      "Same sky tomorrow?",
+      "I'll get them next time.",
+      "Back to the practice field!",
+      "There's always another show.",
+      "Let's try a different line.",
+      "One more run for luck?",
+    ],
   }
 
-  // Cycle independently so a string of rings never repeats one call.
-  const counts = {}
+  const crowd = [
+    "Go, Bella, go!",
+    "Look at her fly!",
+    "Encore! Encore!",
+    "Did you see that turn?",
+    "Higher! Higher!",
+    "She's waving at us!",
+    "There goes my hat!",
+    "Three cheers for Bella!",
+    "What a show!",
+    "Do the spin again!",
+    "That's our flying ace!",
+    "Give her a hand!",
+  ]
+
+  const acts = [
+    {
+      name: 'Midway',
+      intro: bella.act1[0],
+      crowd: crowd[1],
+    },
+    {
+      name: 'High Wire',
+      intro: bella.act2[0],
+      crowd: crowd[3],
+    },
+    {
+      name: 'Finale',
+      intro: bella.act3[0],
+      crowd: crowd[7],
+    },
+  ]
+
+  function choose(lines, seed) {
+    const index = Number.isFinite(seed)
+      ? Math.trunc(seed)
+      : Math.floor(Math.random() * lines.length)
+    const offset = index % lines.length
+    return lines.at(offset)
+  }
+
+  function pickLine(situation, seed) {
+    const lines = bella[situation]
+    return choose(Array.isArray(lines) ? lines : bella.opening, seed)
+  }
+
+  function crowdLine(seed) {
+    return choose(crowd, seed)
+  }
+
+  const counts = new Map()
+
   function cue(event) {
-    const bank = lines[event]
-    const index = counts[event] || 0
-    counts[event] = (index + 1) % bank.length
-    return bank[index]
+    const index = counts.get(event) || 0
+    counts.set(event, index + 1)
+    if (event === 'crowd') return crowdLine(index)
+    return pickLine(event, index)
   }
 
   function reset() {
-    for (const key of Object.keys(counts)) {
-      counts[key] = 0
-    }
+    counts.clear()
   }
 
-  return { acts, cue, reset }
+  return {
+    acts,
+    bella,
+    crowd,
+    pickLine,
+    crowdLine,
+    cue,
+    reset,
+  }
 })()
