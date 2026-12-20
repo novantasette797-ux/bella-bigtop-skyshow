@@ -1,16 +1,8 @@
 # Bella's Big-Top Skyshow
 
-![Contest](https://make.fun/badge/best-flight-game-20261220-1200.svg)
+![Contest](https://make.fun/badge/best-flight-game-20261220-1200.svg) ![Rank](https://make.fun/badge/novantasette797-ux/bella-bigtop-skyshow/rank.svg) ![Reward](https://make.fun/badge/novantasette797-ux/bella-bigtop-skyshow/reward.svg)
 
 Open game/index.html in a browser. Everything runs offline.
-
-[![Rank][rank]](https://make.fun)
-[![Reward][reward]](https://make.fun)
-
-[rank]:
-  https://make.fun/badge/best-flight-game-20261220-1200/novantasette797-ux/bella-bigtop-skyshow/rank.svg
-[reward]:
-  https://make.fun/badge/best-flight-game-20261220-1200/novantasette797-ux/bella-bigtop-skyshow/reward.svg
 
 Steer with ↑/↓, W/S or drag. Hold Shift or Space to boost. Press R or double-tap for a roll.
 M switches sound. Chain stars for a multiplier and fill the cheer meter with rolls for a bonus.
