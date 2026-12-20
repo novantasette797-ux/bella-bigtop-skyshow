@@ -1,6 +1,8 @@
 # Bella's Big-Top Skyshow
 
-![Contest](https://make.fun/badge/best-flight-game-20261220-1200.svg) ![Rank](https://make.fun/badge/novantasette797-ux/bella-bigtop-skyshow/rank.svg) ![Reward](https://make.fun/badge/novantasette797-ux/bella-bigtop-skyshow/reward.svg)
+[![Contest](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
+[![Rank](https://make.fun/badge/best-flight-game-20261220-1200/novantasette797-ux/bella-bigtop-skyshow/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard)
+[![Reward](https://make.fun/badge/best-flight-game-20261220-1200/novantasette797-ux/bella-bigtop-skyshow/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
 
 Open game/index.html in a browser. Everything runs offline.
 
