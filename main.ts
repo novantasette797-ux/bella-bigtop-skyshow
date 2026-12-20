@@ -1,24 +1,21 @@
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs'
+import { cp, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { buildDossier } from './vendor/makefun-game.ts'
 
-const output = process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || '/output'
-mkdirSync(output, { recursive: true })
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || '/output'
+await mkdir(outputDir, { recursive: true })
 
-const game = new URL('./game', import.meta.url)
-const screenshots = new URL('./screenshots', import.meta.url)
+// Keep both input paths anchored to this entry point across launch directories.
+const gameDir = fileURLToPath(new URL('./game/', import.meta.url))
+const screenshotsDir = fileURLToPath(new URL('./screenshots/', import.meta.url))
 
-cpSync(game, join(output, 'game'), { recursive: true })
-cpSync(screenshots, join(output, 'screenshots'), { recursive: true })
+await cp(gameDir, join(outputDir, 'game'), { recursive: true })
+await cp(screenshotsDir, join(outputDir, 'screenshots'), { recursive: true })
 
-const dossier = buildDossier(output, {
+await buildDossier(outputDir, {
   text_max_bytes: 163840,
-  screenshots: {
-    max: 4,
-    max_bytes: 262144,
-  },
+  screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
 })
-
-writeFileSync(join(output, 'dossier.json'), dossier)
